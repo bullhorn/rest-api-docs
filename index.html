@@ -1923,7 +1923,7 @@ Files can be attached to the following types of entities:</p>
 
 <h3 id="http-request">HTTP Request</h3>
 
-<p><code class="prettyprint">{corpToken}/entityFiles/{entityType}/{entityId}</code></p>
+<p><code class="prettyprint">{corpToken}/entity/{entityType}/{entityId}/fileAttachments</code></p>
 
 <table><thead>
 <tr>
@@ -1936,6 +1936,16 @@ Files can be attached to the following types of entities:</p>
 <td>BhRestToken</td>
 <td>no</td>
 <td>Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.</td>
+</tr>
+<tr>
+<td>fields</td>
+<td>yes*</td>
+<td>Comma-separated list of field names. Use fields or layout, but not both.</td>
+</tr>
+<tr>
+<td>layout</td>
+<td>yes*</td>
+<td>Name of a configured layout. Use fields or layout, but not both.</td>
 </tr>
 </tbody></table>
 
