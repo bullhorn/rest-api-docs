@@ -567,6 +567,63 @@ Parameter | Required | Description
 ------ | -------- | -----
 BhRestToken | yes | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
 
+## GET /services/user-types-in-use/{personType}
+
+Returns the distinct user types that are in use in your corporation for one type of person. A user type is in use when it is assigned to at least one non-deleted person of that type. For corporate users, only enabled users count.
+
+Use this call to find which user types you need to handle, such as when you map user types to another system.
+
+``` shell
+curl -X GET \
+      https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/user-types-in-use/ClientContact?BhRestToken={BhRestToken}
+
+# Example Response
+{
+    "data": [
+        {
+            "id": 34,
+            "name": "BHStaffing Client",
+            "description": "DO NOT TOUCH",
+            "enabled": true,
+            "isHidden": false,
+            "dateAdded": 985346454840
+        },
+        {
+            "id": 35,
+            "name": "BHStaffing Candidate",
+            "description": "DO NOT TOUCH",
+            "enabled": true,
+            "isHidden": false,
+            "dateAdded": 985346459323
+        }
+    ]
+}
+```
+
+### HTTP Request
+
+`{corpToken}/services/user-types-in-use/{personType}`
+
+Parameter | Required | Description
+--------- | -------- | -----------
+personType | yes | Path parameter. One of: "CorporateUser", "Candidate", or "ClientContact". Any other value returns a 400 Bad Request error.
+BhRestToken | yes | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### Response
+
+The `data` array holds one object per user type, sorted by `id`. It is empty when no person of that type has a user type. The call is not paged.
+
+Field | Type      | Description
+----- |-----------| -----------
+id | Integer   | ID of the user type.
+name | String    | Name of the user type.
+description | String    | Description of the user type. Can be null.
+enabled | Boolean   | Whether the user type is enabled. This is the user type's own flag, not the people's.
+isHidden | Boolean   | Whether the user type is hidden.
+dateAdded | Timestamp | When the user type was added.
+
+The call uses the corporation of your session. It does not read the corporation from any other value.
+
 ## POST /services/PayExportBatch/batchExportStatus
 
 Allows a user to update the status of a PayExportBatch.
