@@ -1074,7 +1074,7 @@ A user’s ability to perform file attachment GET, PUT, POST, and DELETE operati
 <aside class="warning">Returns an HTTP 404 error if none of the requested entities are found. If any of the requested entities are found, returns the found entities and does not throw an error.</aside>
 
 <h2 id="to-many-associations">To-many Associations</h2>
-<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/entity/ClientCorporation/5059165,2362648/clientContacts?fields<span class="o">=</span>firstName,lastName,address&amp;count<span class="o">=</span>2
+<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/entity/ClientCorporation/5059165,2362648/clientContacts?fields<span class="o">=</span>firstName,lastName,address&amp;count<span class="o">=</span>2
 
 <span class="c"># Example Response</span>
 <span class="o">{</span>
@@ -1872,7 +1872,7 @@ Files can be attached to the following types of entities:</p>
 </tbody></table>
 
 <h2 id="get-entity-entitytype-entityid-fileattachments"><span class="tag">GET</span> /entity/{entityType}/{entityId}/fileAttachments</h2>
-<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/entity/JobOrder/203866/fileAttachments?fields<span class="o">=</span><span class="nb">id</span>
+<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/entity/JobOrder/203866/fileAttachments?fields<span class="o">=</span><span class="nb">id</span>
 
 <span class="c"># Example Response</span>
 <span class="o">{</span>
@@ -2568,7 +2568,7 @@ clientCorporation.name</td>
 <aside class="warning"><strong>Possible Error: &ldquo;Invalid or expired OAuth access token.&rdquo;</strong></aside>
 
 <h2 id="logout">Logout</h2>
-<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/logout
+<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/logout
 
 <span class="c"># Example Response</span>
 <span class="o">{</span>
@@ -2877,7 +2877,7 @@ If the defaultValue is not translatable, For example, cannot parse string to a d
           <h1 id="options">options</h1>
 
 <h2 id="get-options"><span class="tag">GET</span> /options</h2>
-<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/options
+<div class="highlight"><pre class="highlight shell"><code>curl https://rest<span class="o">{</span>swimlane#<span class="o">}</span>.bullhornstaffing.com/rest-services/e999/options
 
 <span class="c"># Example Response</span>
 <span class="o">{</span>
