@@ -36,6 +36,8 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | FIXED ```|``` [PayBillCycle dateLastModified field marked not null to match the entity contract](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-paybillcycle) |
 
+| FIXED ```|``` Corrected the swimlane placeholder in the curl examples for entity, file attachments, logout and options |
+
 
 ## May 2026 Release (2026.5)
 
