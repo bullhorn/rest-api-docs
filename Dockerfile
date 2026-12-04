@@ -1,6 +1,8 @@
-FROM ruby:3.0-alpine
+FROM ruby:3.4-bookworm
 
-RUN apk --no-cache add build-base nodejs npm git
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /srv/slate
 
