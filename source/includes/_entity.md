@@ -86,7 +86,7 @@ showEditable | no | (true/false) Whether to show the editable field in responses
 ## To-many Associations
 
 ``` shell
-curl https://rest{{swimlane#}.bullhornstaffing.com/rest-services/e999/entity/ClientCorporation/5059165,2362648/clientContacts?fields=firstName,lastName,address&count=2
+curl https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/entity/ClientCorporation/5059165,2362648/clientContacts?fields=firstName,lastName,address&count=2
 
 # Example Response
 {
