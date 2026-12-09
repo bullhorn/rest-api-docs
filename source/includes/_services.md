@@ -199,6 +199,20 @@ Parameter | Required | Description
 --------- |----------| -----------
 BhRestToken | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header._
 
+### samlInfo
+
+The optional `samlInfo` object in the example above adds or updates one SAML single sign-on setting. Each call sets one setting, so send one call for each `idpType`. Calls that include `samlInfo` require the Account Administration entitlement; without it the call returns a 403 and nothing is saved.
+
+Field | Description
+----- | -----------
+samlIdpID | The ID of the identity provider (IdP). Send either `samlIdpID` or `issuer`, not both.
+issuer | The IdP's issuer, instead of `samlIdpID`. The API finds the IdP with that issuer in your corporation.
+nameID | The user's SSO identifier, which must be an email address. Required when adding a setting.
+idpType | `1` or `2`. Required when adding a setting.
+samlUserID | To change an existing setting, the ID of that setting. It must belong to the user in the URL.
+
+The IdP must belong to your corporation. An IdP from another corporation returns the same 400 error as one that does not exist. An `issuer` that matches more than one IdP in your corporation returns a 400 asking you to send `samlIdpID`. Other fields in `samlInfo` are ignored.
+
 ## PUT /services/CorporateUser/{corporateUserID}/delegation
 
 With appropriate access, you can add delegates to users.
