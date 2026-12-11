@@ -2,6 +2,10 @@
 
 This is where you can find a list of changes to the Bullhorn REST API. This change log was initiated with the 2024.5 release. Prior changes are not listed by release.
 
+## December 2026 Release (2026.12)
+
+| ADDED ```|``` [GET /services/user-types-in-use/{personType}](https://bullhorn.github.io/rest-api-docs/index.html#get-services-user-types-in-use-persontype) |
+
 ## May 2026 Release (2026.5)
 
 | ADDED ```|``` [CorporateUserDelegation service DELETE](http://bullhorn.github.io/rest-api-docs/index.html#delete-services-corporateuser-corporateuserid-delegation-delegateid) |
