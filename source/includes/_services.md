@@ -243,14 +243,6 @@ atsNameID | Name ID of the user at the ATS identity provider.
 mobileIssuer | Issuer of the identity provider used to sign in on mobile. Same as `atsIssuer` when the user has no separate mobile identity provider.
 mobileNameID | Name ID of the user at the mobile identity provider. Same as `atsNameID` when the user has no separate mobile identity provider.
 
-### Errors
-
-Status | When
------- | ----
-400 | `corporateUserID` is not a number.
-403 | The caller is not the user and is not an account administrator.
-404 | The user does not exist, or is hidden and is not the caller.
-
 ## PUT /services/CorporateUser/{corporateUserID}/delegation
 
 With appropriate access, you can add delegates to users.
