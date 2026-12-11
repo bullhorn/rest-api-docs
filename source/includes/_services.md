@@ -199,6 +199,58 @@ Parameter | Required | Description
 --------- |----------| -----------
 BhRestToken | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header._
 
+## GET /services/CorporateUser/{corporateUserID}/saml-info
+
+Returns a user's SAML sign-in information: the identity provider (issuer) and name ID for the ATS and for mobile. Only an account administrator, or the user themself, can read it.
+
+If the user has no mobile SAML settings, the mobile values are the same as the ATS values. If the user has no SAML settings at all, `data` is `null`.
+
+``` shell
+curl -X GET \
+      https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/CorporateUser/{corporateUserID}/saml-info?BhRestToken={BhRestToken}
+
+# Example Response
+{
+    "data": {
+        "atsIssuer": "https://idp.example.com/ats",
+        "atsNameID": "jane.doe@example.com",
+        "mobileIssuer": "https://idp.example.com/mobile",
+        "mobileNameID": "jane.doe@example.com"
+    }
+}
+
+# Example Response when the user has no SAML settings
+{
+    "data": null
+}
+```
+
+### HTTP Request
+
+`{corpToken}/services/CorporateUser/{corporateUserID}/saml-info`
+
+Parameter | Required | Description
+--------- |----------| -----------
+corporateUserID | yes      | ID of the user whose SAML information is returned.
+BhRestToken     | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### Response
+
+Field | Description
+----- | -----------
+atsIssuer | Issuer of the identity provider used to sign in to the ATS.
+atsNameID | Name ID of the user at the ATS identity provider.
+mobileIssuer | Issuer of the identity provider used to sign in on mobile. Same as `atsIssuer` when the user has no separate mobile identity provider.
+mobileNameID | Name ID of the user at the mobile identity provider. Same as `atsNameID` when the user has no separate mobile identity provider.
+
+### Errors
+
+Status | When
+------ | ----
+400 | `corporateUserID` is not a number.
+403 | The caller is not the user and is not an account administrator.
+404 | The user does not exist, or is hidden and is not the caller.
+
 ## PUT /services/CorporateUser/{corporateUserID}/delegation
 
 With appropriate access, you can add delegates to users.
