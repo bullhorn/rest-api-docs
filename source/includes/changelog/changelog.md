@@ -8,6 +8,18 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [User Types in Use service](https://bullhorn.github.io/rest-api-docs/index.html#get-services-user-types-in-use-persontype) |
 
+| ADDED ```|``` [Invoice entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoice) |
+
+| ADDED ```|``` [InvoiceItem entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoiceitem) |
+
+| ADDED ```|``` [Timecard entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecard) |
+
+| ADDED ```|``` [TimecardExpense entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardexpense) |
+
+| ADDED ```|``` [TimecardPayClass entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardpayclass) |
+
+| ADDED ```|``` [TimecardTime entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardtime) |
+
 ## May 2026 Release (2026.5)
 
 | ADDED ```|``` [CorporateUserDelegation service DELETE](http://bullhorn.github.io/rest-api-docs/index.html#delete-services-corporateuser-corporateuserid-delegation-delegateid) |
