@@ -8,7 +8,7 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [User Types in Use service](https://bullhorn.github.io/rest-api-docs/index.html#get-services-user-types-in-use-persontype) |
 
-| UPDATED ```|``` [CorporateUser samlInfo issuer field](https://bullhorn.github.io/rest-api-docs/index.html#post-put-services-corporateuser) |
+| ADDED ```|``` [CorporateUser samlInfo issuer field](https://bullhorn.github.io/rest-api-docs/index.html#post-put-services-corporateuser) |
 
 | ADDED ```|``` [Invoice entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoice) |
 
