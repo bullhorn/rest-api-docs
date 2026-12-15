@@ -10,7 +10,7 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [CorporateUser samlInfo issuer field](https://bullhorn.github.io/rest-api-docs/index.html#post-put-services-corporateuser) |
 
-| ADDED ```|``` [CorporateUser SAML Info (GET /services/CorporateUser/{corporateUserID}/saml-info)](https://bullhorn.github.io/rest-api-docs/index.html#get-services-corporateuser-corporateuserid-saml-info) |
+| ADDED ```|``` [CorporateUser SAML Info](https://bullhorn.github.io/rest-api-docs/index.html#get-services-corporateuser-corporateuserid-saml-info) |
 
 | ADDED ```|``` [Invoice entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoice) |
 
