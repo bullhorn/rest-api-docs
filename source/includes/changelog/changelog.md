@@ -36,6 +36,30 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [TimecardTime entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardtime) |
 
+| ADDED ```|``` [FieldMapInstance administrative entity access](https://bullhorn.github.io/rest-api-docs/index.html#fieldmapinstance) |
+
+| ADDED ```|``` [SectionFieldMapInstance administrative entity access](https://bullhorn.github.io/rest-api-docs/index.html#sectionfieldmapinstance) |
+
+| ADDED ```|``` [UserSetting administrative entity access](https://bullhorn.github.io/rest-api-docs/index.html#usersetting) |
+
+| ADDED ```|``` [PrivateLabelAttribute administrative entity access](https://bullhorn.github.io/rest-api-docs/index.html#privatelabelattribute) |
+
+| ADDED ```|``` [CorporateUser delegations association example](https://bullhorn.github.io/rest-api-docs/index.html#example-corporateuser-delegations) |
+
+| UPDATED ```|``` [CorporateUser service: email aliases and SSO identity providers](https://bullhorn.github.io/rest-api-docs/index.html#post-put-services-corporateuser) |
+
+| ADDED ```|``` [MEMBER OF query example for CorporateUser delegations](https://bullhorn.github.io/rest-api-docs/index.html#not-member-of-only-for-to-many-properties) |
+
+| ADDED ```|``` [Entity view layouts](https://bullhorn.github.io/rest-api-docs/index.html#get-layout-entity) |
+
+| ADDED ```|``` [Email retrieval](https://bullhorn.github.io/rest-api-docs/index.html#get-email-id) |
+
+| ADDED ```|``` [Email attachment retrieval](https://bullhorn.github.io/rest-api-docs/index.html#get-emailattachment-emailid-attachmentid) |
+
+| ADDED ```|``` [Subscription event count](https://bullhorn.github.io/rest-api-docs/index.html#get-event-subscription-subscriptionid-count) |
+
+| ADDED ```|``` [Differences from SOAP](https://bullhorn.github.io/rest-api-docs/index.html#differences-from-soap) |
+
 ## June 2026 Release (2026.6)
 
 | UPDATED ```|``` [Timesheet units field changed from Boolean to BigDecimal](https://bullhorn.github.io/rest-api-docs/entityref.html#timesheet) |

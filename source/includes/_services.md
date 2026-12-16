@@ -49,6 +49,8 @@ BhRestToken | no | Token that represents a session established by the login proc
 
 With appropriate access, you can add or update users. Adding users may incur additional user fees. For questions about your account and billing, please contact Bullhorn Support or your Account Manager.
 
+This service also manages a user's email aliases and SSO identity providers. Updating either requires the Account Administration entitlement.
+
 ``` shell
 curl -X PUT \
       https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/CorporateUser
