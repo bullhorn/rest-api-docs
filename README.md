@@ -62,7 +62,7 @@ This documentation site is built with:
 
 - **Middleman 4.6** - Static site generator
 - **Sass/SCSS** - For styling with variables and mixins
-- **Ruby 3.0** - Runtime environment
+- **Ruby 3.4** - Runtime environment
 - **Sprockets** - Asset pipeline for CSS/JS compilation
 
 ## Development Notes

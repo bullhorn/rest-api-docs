@@ -94,6 +94,18 @@ CRUD Access - CREATE, READ, UPDATE, DELETE
             <td></td>
         </tr>
         <tr class="even">
+            <td>placementRateCardChangeRequests</td>
+            <td>To-many association</td>
+            <td>PlacementRateCardChangeRequest records for this rate card, in any status. See <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a>.
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                </ul>
+            </td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
             <td>placementRateCardLineGroups</td>
             <td>To-many association</td>
             <td>PlacementRateCardLineGroup - list of IDs of the associated rate groups.
@@ -105,28 +117,28 @@ CRUD Access - CREATE, READ, UPDATE, DELETE
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="odd">
+        <tr class="even">
             <td>rootExternalID</td>
             <td>String (100)</td>
             <td></td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="even">
+        <tr class="odd">
             <td>rootMigrateGUID</td>
             <td>String (36)</td>
             <td></td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="odd">
+        <tr class="even">
             <td>versionID</td>
             <td>Integer</td>
             <td>Unique Identifier for the current version.</td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="even">
+        <tr class="odd">
             <td>versions</td>
             <td>To-many association</td>
             <td>IDs of associated PlacementRateCardVersion records.</td>

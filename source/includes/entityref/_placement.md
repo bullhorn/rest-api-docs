@@ -42,6 +42,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td></td>
             <td></td>
         </tr>
+        <tr class="odd">
+            <td>approvedPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards with a status of Approved (5).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="even">
             <td>approvingClientContact</td>
             <td>To-one association</td>
@@ -305,6 +312,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td>Indicates how many days the Candidate must work before the Client Corporation will be expected to pay a prorated portion of the fee. Used for Permanent placements. For example, if daysGuaranteed = 90 and daysProRated = 30, then if the Candidate works 29 days no fee is due, but if the Candidate works 30-89 days the Client Corporation must pay a percentage of the fee, and if the Candidate works 90 days or more, the full fee is due.</td>
             <td>X</td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>draftPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards with a status of Draft (1).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>durationWeeks</td>
@@ -607,6 +621,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td></td>
             <td></td>
         </tr>
+        <tr class="even">
+            <td>pendingPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards that are still in progress (Draft, RequestRevision or Submitted).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="odd">
             <td>placementCertifications</td>
             <td>To-many association</td>
@@ -620,6 +641,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td>Indicates a code for the position. Used in payroll integrations.</td>
             <td></td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>readyForReviewPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards with a status of Submitted (3).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>recruitingManagerPercentGrossMargin</td>
@@ -642,6 +670,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td>X</td>
             <td></td>
         </tr>
+        <tr class="odd">
+            <td>rejectedPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards with a status of Rejected (4).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="even">
             <td>reportTo</td>
             <td>String (100)</td>
@@ -655,6 +690,13 @@ Represents a successfully filled job; for example, a placement of a candidate in
             <td>Hourly margin in dollars, calculated using burden and other costs.</td>
             <td></td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>requestRevisionPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement's rate cards with a status of RequestRevision (2).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>salary</td>

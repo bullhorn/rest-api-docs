@@ -186,7 +186,7 @@
             self._setEventHandlers();
 
             // Binding to the Window load event to make sure the correct scrollTop is calculated
-            $(window).load(function() {
+            $(window).on("load", function() {
 
                 // Sets the active TOC item
                 self._setActiveElement(true);
@@ -1021,7 +1021,7 @@
                 $("html, body").animate({
 
                     // Sets the jQuery `scrollTop` to the top offset of the HTML div tag that matches the current list item's `data-unique` tag
-                    "scrollTop": $('div[data-unique="' + elem.attr("data-unique") + '"]').next().offset().top - ($.isFunction(scrollTo) ? scrollTo.call() : scrollTo) + "px"
+                    "scrollTop": $('div[data-unique="' + elem.attr("data-unique") + '"]').next().offset().top - (typeof scrollTo === "function" ? scrollTo.call() : scrollTo) + "px"
 
                 }, {
 

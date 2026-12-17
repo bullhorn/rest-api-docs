@@ -3,7 +3,7 @@
 ## <span class="tag">GET</span> /options
 
 ``` shell
-curl https://rest{{swimlane#}.bullhornstaffing.com/rest-services/e999/options
+curl https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/options
 
 # Example Response
 {

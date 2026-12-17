@@ -29,7 +29,7 @@ ttl          | no  | Session time-to-live in minutes. |
 ## Logout
 
 ``` shell
-curl https://rest{{swimlane#}.bullhornstaffing.com/rest-services/e999/logout
+curl https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/logout
 
 # Example Response
 {
