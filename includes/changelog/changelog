@@ -2,6 +2,22 @@
 
 <p>This is where you can find a list of changes to the Bullhorn REST API. This change log was initiated with the 2024.5 release. Prior changes are not listed by release.</p>
 
+<h2 id="december-2026-release-2026-12">December 2026 Release (2026.12)</h2>
+
+<p>| ADDED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardchangerequest">Pay and Bill - PlacementRateCardChangeRequest entity reference page</a> |</p>
+
+<p>| ADDED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecard">PlacementRateCard placementRateCardChangeRequests field</a> |</p>
+
+<p>| ADDED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardchangerequestsnapshot">Pay and Bill - PlacementRateCardChangeRequestSnapshot entity reference page</a> |</p>
+
+<p>| ADDED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardlinegroup">Pay and Bill - PlacementRateCardLineGroup entity reference page</a> |</p>
+
+<p>| ADDED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#placement">Placement rate card change request count fields</a> |</p>
+
+<p>| FIXED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardlinegroup">PlacementRateCardLineGroup isBase and placementRateCardVersion fields marked not null to match the entity contract</a> |</p>
+
+<p>| FIXED <code class="prettyprint">|</code> Code examples on single-column pages no longer overlap the heading and text above them |</p>
+
 <h2 id="june-2026-release-2026-6">June 2026 Release (2026.6)</h2>
 
 <p>| UPDATED <code class="prettyprint">|</code> <a href="https://bullhorn.github.io/rest-api-docs/entityref.html#timesheet">Timesheet units field changed from Boolean to BigDecimal</a> |</p>

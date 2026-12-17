@@ -872,4 +872,7 @@ body {
 
 .no-langs .content pre,
 .no-langs .content blockquote {
-  width: 100%; }
+  width: 100%;
+  float: none;
+  clear: both;
+  margin: 0 0 1em; }

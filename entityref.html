@@ -23198,6 +23198,18 @@ Dynamically inserted and updated via billing-sync-services.</p>
             <td></td>
         </tr>
         <tr class="even">
+            <td>placementRateCardChangeRequests</td>
+            <td>To-many association</td>
+            <td>PlacementRateCardChangeRequest records for this rate card, in any status. See <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a>.
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                </ul>
+            </td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
             <td>placementRateCardLineGroups</td>
             <td>To-many association</td>
             <td>PlacementRateCardLineGroup - list of IDs of the associated rate groups.
@@ -23209,33 +23221,417 @@ Dynamically inserted and updated via billing-sync-services.</p>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="odd">
+        <tr class="even">
             <td>rootExternalID</td>
             <td>String (100)</td>
             <td></td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="even">
+        <tr class="odd">
             <td>rootMigrateGUID</td>
             <td>String (36)</td>
             <td></td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="odd">
+        <tr class="even">
             <td>versionID</td>
             <td>Integer</td>
             <td>Unique Identifier for the current version.</td>
             <td></td>
             <td>X</td>
         </tr>
-        <tr class="even">
+        <tr class="odd">
             <td>versions</td>
             <td>To-many association</td>
             <td>IDs of associated PlacementRateCardVersion records.</td>
             <td></td>
             <td>X</td>
+        </tr>
+    </tbody>
+</table>
+
+          <h1 id="pay-and-bill-placementratecardchangerequest">Pay and Bill - PlacementRateCardChangeRequest</h1>
+
+<p>A proposed change to a <a href="#pay-and-bill-placementratecard">PlacementRateCard</a> that goes through review before it takes effect. The request holds a snapshot of the proposed rate card version (line groups, lines, rates and effective date). The live rate card does not change until the request is approved; on approval, the snapshot is merged into the rate card and the new rates flow down the same way they would after a direct rate card edit.</p>
+
+<p>CRUD Access - CREATE, READ, UPDATE, DELETE</p>
+
+<p>Entitlements - Add Placement Rate Card Change Request, View Any Placement Rate Card Change Request, View Department Placement Rate Card Change Request, Edit Any Placement Rate Card Change Request, Edit Department Placement Rate Card Change Request, Approve Placement Rate Card Change Request, Delete Placement Rate Card Change Request</p>
+
+<table>
+    <colgroup>
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+    </colgroup>
+    <thead>
+        <tr class="header">
+            <th>PlacementRateCardChangeRequest fields</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Not null</th>
+            <th>Read-only</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="even">
+            <td>id</td>
+            <td>Integer</td>
+            <td>Unique identifier for this entity.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>approverComment</td>
+            <td>String (2147483647)</td>
+            <td>Comment from the reviewer, typically explaining an approval, rejection or revision request.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>approvingUser</td>
+            <td>To-one association</td>
+            <td>CorporateUser who approved or rejected the request. Set by the system when the status changes to Approved or Rejected; any value sent in a request is ignored.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>candidate</td>
+            <td>To-one association</td>
+            <td>Candidate on the placement that owns the rate card.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>dateAdded</td>
+            <td>Timestamp</td>
+            <td>Date the request was created.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>dateApproved</td>
+            <td>Timestamp</td>
+            <td>Date the request was approved or rejected. Set by the system.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>dateLastModified</td>
+            <td>Timestamp</td>
+            <td>Date the request was last modified.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>description</td>
+            <td>String (255)</td>
+            <td>Free-text description of the requested change.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>employmentType</td>
+            <td>String (2147483647)</td>
+            <td>Employment type of the placement that owns the rate card.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>firstSnapshot</td>
+            <td>To-one association</td>
+            <td>PlacementRateCardChangeRequestSnapshot holding the rate card version as it was when the request was created.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>isApproved</td>
+            <td>Boolean</td>
+            <td>Set to true by the system when the request is approved.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>jobOrder</td>
+            <td>To-one association</td>
+            <td>JobOrder of the placement that owns the rate card.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>latestSnapshot</td>
+            <td>To-one association</td>
+            <td>PlacementRateCardChangeRequestSnapshot holding the proposed rate card version. On create and update, send the proposed version as a JSON object in this field (see <a href="#creating-a-placementratecardchangerequest">Creating a PlacementRateCardChangeRequest</a>). On read, it returns the most recent snapshot. This is the snapshot that is merged into the rate card on approval.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>owner</td>
+            <td>To-one association</td>
+            <td>CorporateUser who owns the job order of the placement that owns the rate card. This is not the user who created the request; see requestingUser.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>placement</td>
+            <td>To-one association</td>
+            <td>Placement that owns the rate card.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>placementRateCard</td>
+            <td>To-one association</td>
+            <td>The PlacementRateCard this request changes. Required on create and cannot be changed afterward. The rate card must be active.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>placementRateCardChangeRequestStatusLookup</td>
+            <td>To-one association</td>
+            <td>PlacementRateCardChangeRequestStatusLookup for the request&rsquo;s status. Required on create. Setting it to Approved (5) or Rejected (4) completes the request. See <a href="#placementratecardchangerequest-statuses">PlacementRateCardChangeRequest statuses</a>.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>requestingCustomDate1-3</td>
+            <td>Timestamp</td>
+            <td>Configurable date fields that can be used to store custom data depending on the needs of a particular deployment.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>requestingCustomFloat1-3</td>
+            <td>Double</td>
+            <td>Configurable numeric fields that can be used to store custom data depending on the needs of a particular deployment.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>requestingCustomInt1-3</td>
+            <td>Integer</td>
+            <td>Configurable numeric fields that can be used to store custom data depending on the needs of a particular deployment.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>requestingCustomText1-20</td>
+            <td>String (100)</td>
+            <td>Configurable text fields that can be used to store custom data depending on the needs of a particular deployment.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>requestingUser</td>
+            <td>To-one association</td>
+            <td>CorporateUser who created the request. Set by the system to the user making the create call. This user is treated as the record owner for entitlement checks.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>snapshots</td>
+            <td>To-many association</td>
+            <td>All <a href="#pay-and-bill-placementratecardchangerequestsnapshot">PlacementRateCardChangeRequestSnapshot</a> records for the request, in order. Each snapshot stores the rate card version as JSON in its <code>snapshot</code> field.</td>
+            <td></td>
+            <td>X</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2 id="placementratecardchangerequest-statuses">PlacementRateCardChangeRequest statuses</h2>
+
+<p>Status is set through <code class="prettyprint">placementRateCardChangeRequestStatusLookup.id</code>.</p>
+
+<table><thead>
+<tr>
+<th>id</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead><tbody>
+<tr>
+<td>1</td>
+<td>Draft</td>
+<td>In progress.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>RequestRevision</td>
+<td>In progress. The reviewer has sent the request back for changes.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Submitted</td>
+<td>In progress. Ready for review.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rejected</td>
+<td>Final. The rate card is not changed.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Approved</td>
+<td>Final. The latest snapshot is merged into the rate card.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ConflictWithOriginalRateCard</td>
+<td>Final. Set by the system when the rate card is edited directly while the request is in progress.</td>
+</tr>
+</tbody></table>
+
+<p>Requests in a final status (Approved, Rejected or ConflictWithOriginalRateCard) can no longer be updated.</p>
+
+<h2 id="creating-a-placementratecardchangerequest">Creating a PlacementRateCardChangeRequest</h2>
+
+<p>Send the rate card, a status, and the proposed rate card version in <code class="prettyprint">latestSnapshot</code>:</p>
+<div class="highlight"><pre class="highlight plaintext"><code>PUT {corpToken}/entity/PlacementRateCardChangeRequest
+</code></pre></div><div class="highlight"><pre class="highlight json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"placementRateCard"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">123</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"placementRateCardChangeRequestStatusLookup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bill rate increase for 2027"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"latestSnapshot"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"versionID"</span><span class="p">:</span><span class="w"> </span><span class="mi">456</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"effectiveDate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2027-01-04"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"placementRateCardLineGroups"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+            </span><span class="p">{</span><span class="w">
+                </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">789</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"isBase"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+                </span><span class="nl">"earnCodeGroup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span><span class="w">
+                </span><span class="nl">"placementRateCardLines"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                    </span><span class="p">{</span><span class="w">
+                        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1011</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"earnCode"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span><span class="w">
+                        </span><span class="nl">"payRate"</span><span class="p">:</span><span class="w"> </span><span class="mf">30.00</span><span class="p">,</span><span class="w">
+                        </span><span class="nl">"billRate"</span><span class="p">:</span><span class="w"> </span><span class="mf">50.00</span><span class="w">
+                    </span><span class="p">}</span><span class="w">
+                </span><span class="p">]</span><span class="w">
+            </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>The <code class="prettyprint">latestSnapshot</code> object uses the same shape as a PlacementRateCard version: <code class="prettyprint">versionID</code>, <code class="prettyprint">effectiveDate</code>, <code class="prettyprint">effectiveEndDate</code>, and <code class="prettyprint">placementRateCardLineGroups</code>, each with its <code class="prettyprint">placementRateCardLines</code>. The simplest way to build it is to read the current rate card version with those fields, then change the rates you need.</p>
+
+<ul>
+<li><code class="prettyprint">versionID</code> is required on create. It must be the ID of an existing version of the rate card, and it identifies the version the change is based on. The system saves that version as the request&rsquo;s first snapshot and your payload as the second.</li>
+<li><code class="prettyprint">effectiveDate</code> must be in <code class="prettyprint">yyyy-MM-dd</code> format. It decides what approval does (see below).</li>
+<li>On a later update, a new snapshot is saved only if the <code class="prettyprint">latestSnapshot</code> you send differs from the most recent one.</li>
+</ul>
+
+<p>Only one in-progress request (Draft, RequestRevision or Submitted) is allowed per rate card at a time. Creating a second one fails with HTTP 405 and the ID of the existing request. Creating a request for a rate card that is not active also fails with HTTP 405.</p>
+
+<h2 id="approving-or-rejecting-a-placementratecardchangerequest">Approving or rejecting a PlacementRateCardChangeRequest</h2>
+
+<p>To approve, set the status to Approved (5). To reject, set it to Rejected (4):</p>
+<div class="highlight"><pre class="highlight plaintext"><code>POST {corpToken}/entity/PlacementRateCardChangeRequest/{id}
+</code></pre></div><div class="highlight"><pre class="highlight json"><code><span class="p">{</span><span class="w">
+    </span><span class="nl">"placementRateCardChangeRequestStatusLookup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"approverComment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Approved per client agreement"</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>
+<p>On approval, the system sets <code class="prettyprint">isApproved</code>, <code class="prettyprint">dateApproved</code> and <code class="prettyprint">approvingUser</code>, merges <code class="prettyprint">latestSnapshot</code> into the rate card, and runs the rate flowdown. How the snapshot is merged depends on its <code class="prettyprint">effectiveDate</code> compared with the version named by <code class="prettyprint">versionID</code>:</p>
+
+<ul>
+<li><strong>Same effective date:</strong> that version is updated in place.</li>
+<li><strong>Earlier effective date, and that version is the rate card&rsquo;s first version:</strong> the first version is updated and its effective date moves back. No new version is created.</li>
+<li><strong>Any other effective date:</strong> a new rate card version is created with that effective date. If the rate card already has a version with that effective date, approval fails with HTTP 400.</li>
+</ul>
+
+<p>On rejection, the system sets <code class="prettyprint">dateApproved</code> and <code class="prettyprint">approvingUser</code>. The rate card is not changed.</p>
+
+<p>A request can also be created directly in the Approved status, in which case it is applied in the same call.</p>
+
+<aside class="notice">The user approving the request does not need separate edit entitlements on the rate card. The approval applies the rate card changes on that user&rsquo;s behalf. All PlacementRateCardChangeRequest operations require the WFR OAuth feature on the API credentials.</aside>
+
+<aside class="warning">Any direct edit to the rate card while a request is in progress moves that request to ConflictWithOriginalRateCard (6), and it can no longer be approved. Create a new request based on the updated rate card instead.</aside>
+
+          <h1 id="pay-and-bill-placementratecardchangerequestsnapshot">Pay and Bill - PlacementRateCardChangeRequestSnapshot</h1>
+
+<p>A saved copy of a rate card version that belongs to a <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a>. A change request keeps an ordered history of snapshots: the rate card version as it was when the request was created, then each proposed version sent in the request&rsquo;s <code class="prettyprint">latestSnapshot</code> field.</p>
+
+<p>The system creates snapshots when a change request is created, and again whenever an update sends a <code class="prettyprint">latestSnapshot</code> that differs from the most recent snapshot. The most recent snapshot is the one merged into the rate card on approval. Create and change snapshots through the change request&rsquo;s <code class="prettyprint">latestSnapshot</code> field rather than writing to this entity directly.</p>
+
+<p>CRUD Access - CREATE, READ, UPDATE, DELETE</p>
+
+<table>
+    <colgroup>
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+    </colgroup>
+    <thead>
+        <tr class="header">
+            <th>PlacementRateCardChangeRequestSnapshot fields</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Not null</th>
+            <th>Read-only</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="even">
+            <td>id</td>
+            <td>Integer</td>
+            <td>Unique identifier for this entity.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>addedByUser</td>
+            <td>To-one association</td>
+            <td>Person who saved the snapshot. Set by the system to the user making the change request call.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>dateAdded</td>
+            <td>Timestamp</td>
+            <td>Date the snapshot was saved.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>diff</td>
+            <td>String (2147483647)</td>
+            <td>Reserved. Not populated by the API.</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>originalEntityDateLastModified</td>
+            <td>Timestamp</td>
+            <td>Reserved. The API does not set this field, so it holds the date the snapshot was saved.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>placementRateCardChangeRequest</td>
+            <td>To-one association</td>
+            <td>The PlacementRateCardChangeRequest this snapshot belongs to. Cannot be changed after create.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="even">
+            <td>snapshot</td>
+            <td>String (2147483647)</td>
+            <td>The rate card version as a JSON string, in the same shape as the change request&rsquo;s <code>latestSnapshot</code>: <code>versionID</code>, <code>effectiveDate</code>, <code>effectiveEndDate</code> and <code>placementRateCardLineGroups</code>, each with its <code>placementRateCardLines</code>.</td>
+            <td>X</td>
+            <td></td>
+        </tr>
+        <tr class="odd">
+            <td>snapshotInstanceID</td>
+            <td>Integer</td>
+            <td>Position of the snapshot in the change request&rsquo;s history. 1 is the rate card version as it was when the request was created, 2 is the first proposed version, and each later proposed version adds 1.</td>
+            <td>X</td>
+            <td></td>
         </tr>
     </tbody>
 </table>
@@ -23424,6 +23820,116 @@ Dynamically inserted and updated via billing-sync-services.</p>
             <td>Configurable field to store percentage based value that will calculate taxes on transactions. Only used in conjunction with taxOnMarginEnabled on Sales Tax Group.</td>
             <td><br/></td>
             <td><br/></td>
+        </tr>
+    </tbody>
+</table>
+
+          <h1 id="pay-and-bill-placementratecardlinegroup">Pay and Bill - PlacementRateCardLineGroup</h1>
+
+<p>An Entity representing a group of rates on a Placement
+For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-and-Calculations/">how rate card calculations work</a></p>
+
+<p>PlacementRateCardLineGroup records are created and updated through <a href="#pay-and-bill-placementratecard">PlacementRateCard</a>, which accepts its line groups and lines in the same call.</p>
+
+<p>CRUD Access - READ, DELETE</p>
+
+<table>
+    <colgroup>
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+        <col width="20%" />
+    </colgroup>
+    <thead>
+        <tr class="header">
+            <th>PlacementRateCardLineGroup fields</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Not null</th>
+            <th>Read-only</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="even">
+            <td>id</td>
+            <td>ID</td>
+            <td>Unique identifier for this entity.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>earnCodeGroup</td>
+            <td>To-one association</td>
+            <td>Earn Code Group for all of the rates.
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                </ul>
+            </td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>externalID</td>
+            <td>String (100)</td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>isBase</td>
+            <td>Boolean</td>
+            <td>This is the list of default rates for the rate card.</td>
+            <td>X</td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>migrateGUID</td>
+            <td>String (36)</td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>placementRateCard</td>
+            <td>To-one association</td>
+            <td>PlacementRateCard.
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                    <li>effectiveDate</li>
+                    <li>effectiveEndDate</li>
+                </ul>
+            </td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="even">
+            <td>placementRateCardLines</td>
+            <td>To-many association</td>
+            <td>PlacementRateCardLine - (No more than there are EarnCodes for the given EarnCodeGroup).
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                </ul>
+            </td>
+            <td></td>
+            <td>X</td>
+        </tr>
+        <tr class="odd">
+            <td>placementRateCardVersion</td>
+            <td>To-one association</td>
+            <td>PlacementRateCardVersion.
+                <p>Default fields:</p>
+                <ul>
+                    <li>id</li>
+                    <li>effectiveDate</li>
+                    <li>effectiveEndDate</li>
+                </ul>
+            </td>
+            <td>X</td>
+            <td>X</td>
         </tr>
     </tbody>
 </table>
@@ -26197,6 +26703,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td></td>
             <td></td>
         </tr>
+        <tr class="odd">
+            <td>approvedPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards with a status of Approved (5).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="even">
             <td>approvingClientContact</td>
             <td>To-one association</td>
@@ -26460,6 +26973,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td>Indicates how many days the Candidate must work before the Client Corporation will be expected to pay a prorated portion of the fee. Used for Permanent placements. For example, if daysGuaranteed = 90 and daysProRated = 30, then if the Candidate works 29 days no fee is due, but if the Candidate works 30-89 days the Client Corporation must pay a percentage of the fee, and if the Candidate works 90 days or more, the full fee is due.</td>
             <td>X</td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>draftPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards with a status of Draft (1).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>durationWeeks</td>
@@ -26762,6 +27282,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td></td>
             <td></td>
         </tr>
+        <tr class="even">
+            <td>pendingPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards that are still in progress (Draft, RequestRevision or Submitted).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="odd">
             <td>placementCertifications</td>
             <td>To-many association</td>
@@ -26775,6 +27302,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td>Indicates a code for the position. Used in payroll integrations.</td>
             <td></td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>readyForReviewPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards with a status of Submitted (3).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>recruitingManagerPercentGrossMargin</td>
@@ -26797,6 +27331,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td>X</td>
             <td></td>
         </tr>
+        <tr class="odd">
+            <td>rejectedPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards with a status of Rejected (4).</td>
+            <td></td>
+            <td>X</td>
+        </tr>
         <tr class="even">
             <td>reportTo</td>
             <td>String (100)</td>
@@ -26810,6 +27351,13 @@ For more information see <a href="https://bullhorn.github.io/Rate-Card-Entities-
             <td>Hourly margin in dollars, calculated using burden and other costs.</td>
             <td></td>
             <td></td>
+        </tr>
+        <tr class="odd">
+            <td>requestRevisionPlacementRateCardChangeRequests</td>
+            <td>Integer</td>
+            <td>Number of <a href="#pay-and-bill-placementratecardchangerequest">PlacementRateCardChangeRequest</a> records on this Placement&rsquo;s rate cards with a status of RequestRevision (2).</td>
+            <td></td>
+            <td>X</td>
         </tr>
         <tr class="even">
             <td>salary</td>
