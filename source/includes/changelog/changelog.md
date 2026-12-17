@@ -2,6 +2,23 @@
 
 This is where you can find a list of changes to the Bullhorn REST API. This change log was initiated with the 2024.5 release. Prior changes are not listed by release.
 
+## December 2026 Release (2026.12)
+
+| ADDED ```|``` [Pay and Bill - PlacementRateCardChangeRequest entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardchangerequest) |
+
+| ADDED ```|``` [PlacementRateCard placementRateCardChangeRequests field](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecard) |
+
+| ADDED ```|``` [Pay and Bill - PlacementRateCardChangeRequestSnapshot entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardchangerequestsnapshot) |
+
+| ADDED ```|``` [Pay and Bill - PlacementRateCardLineGroup entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardlinegroup) |
+
+| ADDED ```|``` [Placement rate card change request count fields](https://bullhorn.github.io/rest-api-docs/entityref.html#placement) |
+
+| FIXED ```|``` [PlacementRateCardLineGroup isBase and placementRateCardVersion fields marked not null to match the entity contract](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-placementratecardlinegroup) |
+
+| FIXED ```|``` Code examples on single-column pages no longer overlap the heading and text above them |
+
+
 ## June 2026 Release (2026.6)
 
 | UPDATED ```|``` [Timesheet units field changed from Boolean to BigDecimal](https://bullhorn.github.io/rest-api-docs/entityref.html#timesheet) |

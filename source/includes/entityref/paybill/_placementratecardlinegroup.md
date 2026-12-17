@@ -3,6 +3,10 @@
 An Entity representing a group of rates on a Placement
 For more information see [how rate card calculations work](https://bullhorn.github.io/Rate-Card-Entities-and-Calculations/)
 
+PlacementRateCardLineGroup records are created and updated through [PlacementRateCard](#pay-and-bill-placementratecard), which accepts its line groups and lines in the same call.
+
+CRUD Access - READ, DELETE
+
 <table>
     <colgroup>
         <col width="20%" />
@@ -51,7 +55,7 @@ For more information see [how rate card calculations work](https://bullhorn.gith
             <td>isBase</td>
             <td>Boolean</td>
             <td>This is the list of default rates for the rate card.</td>
-            <td></td>
+            <td>X</td>
             <td>X</td>
         </tr>
         <tr class="even">
@@ -98,7 +102,7 @@ For more information see [how rate card calculations work](https://bullhorn.gith
                     <li>effectiveEndDate</li>
                 </ul>
             </td>
-            <td></td>
+            <td>X</td>
             <td>X</td>
         </tr>
     </tbody>

@@ -158,7 +158,10 @@ includes:
   - entityref/paybill/placementpayruleset
   - entityref/paybill/placementpayrulesetversion
   - entityref/paybill/placementratecard
+  - entityref/paybill/placementratecardchangerequest
+  - entityref/paybill/placementratecardchangerequestsnapshot
   - entityref/paybill/placementratecardline
+  - entityref/paybill/placementratecardlinegroup
   - entityref/paybill/placementratecardversion
   - entityref/paybill/salestaxgroup
   - entityref/paybill/salestaxrate
