@@ -109,7 +109,7 @@ capped | `true` if the count reached its limit and the subscription holds more e
 Status | Description
 ------ | -----------
 400 | The request used a method other than GET.
-404 | The subscription does not exist.
+404 | The subscription does not exist, or is not available to your corporation.
 503 | The count is temporarily unavailable, or could not be prepared for this subscription. Try again later.
 504 | Counting the events took too long. Try again later.
 500 | An unexpected error occurred while counting events.
