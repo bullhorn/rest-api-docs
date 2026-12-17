@@ -610,7 +610,7 @@ On `Candidate`, `ClientContact` and `Lead`, fields tagged as personally identifi
 
 ### Candidate and Note do not support /query
 
-`GET` and `POST` `/query/Candidate` and `/query/Note` always return HTTP 400 for every caller, with the message `Query operation not supported for Candidate, please use /search call instead.` (`Note` replaces `Candidate` in the message for Note). Use [/search](#search) for these entities. Candidates cannot be searched or filtered by SSN through REST.
+`GET` and `POST` `/query/Candidate` and `/query/Note` always return HTTP 400 for every caller, with the message `Query operation not supported for Candidate, please use /search call instead.` (`Note` replaces `Candidate` in the message for Note). Use [/search](#search) for these entities. Candidates cannot be searched or filtered by SSN through these calls. To check for an existing candidate by SSN, use [POST /services/candidate-dedupe](#post-services-candidate-dedupe), which returns matching candidate ids only.
 
 ### Delegations
 

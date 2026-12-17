@@ -58,6 +58,8 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [Subscription event count](https://bullhorn.github.io/rest-api-docs/index.html#get-event-subscription-subscriptionid-count) |
 
+| ADDED ```|``` [Candidate dedupe service](https://bullhorn.github.io/rest-api-docs/index.html#post-services-candidate-dedupe) |
+
 | ADDED ```|``` [Differences from SOAP](https://bullhorn.github.io/rest-api-docs/index.html#differences-from-soap) |
 
 ## June 2026 Release (2026.6)

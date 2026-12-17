@@ -45,6 +45,46 @@ entity | yes | One of: "Candidate", "ClientContact", or "Lead".
 ids | yes | List of IDs of the given type of entity, a maximum of 500 per call.
 BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
 
+## POST /services/candidate-dedupe
+
+Finds existing candidates by Social Security number (SSN), so you can check for a duplicate before you create a candidate. It returns the ids of matching candidates and nothing else. To read a matching candidate, call [GET /entity/Candidate/{id}](#get-entity) with the returned id.
+
+Candidates cannot be filtered by SSN through [/query](#get-query) or [/search](#search). This service is the way to look one up. It requires the `allowPiiAccess` OAuth feature. Without it, the call returns 403.
+
+The SSN can be sent with or without dashes. A nine-digit value matches candidates stored in either form. Deleted candidates are not matched.
+
+``` shell
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"ssn" : "123-45-6789"}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/services/candidate-dedupe
+
+# Example Response
+{
+    "found": true,
+    "candidateIds": [
+        123,
+        456
+    ]
+}
+```
+
+### HTTP Request
+
+`{corpToken}/services/candidate-dedupe`
+
+Parameter | Required | Description
+--------- | -------- | -----------
+ssn | yes | Body parameter. The SSN to look up, as a string.
+BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### Response
+
+Field | Description
+----- | -----------
+found | `true` if at least one candidate matches, otherwise `false`.
+candidateIds | Ids of the matching candidates. Empty when `found` is `false`.
+
 ## POST / PUT /services/CorporateUser
 
 With appropriate access, you can add or update users. Adding users may incur additional user fees. For questions about your account and billing, please contact Bullhorn Support or your Account Manager.
