@@ -53,6 +53,8 @@ includes:
   - entityref/housingcomplexfurnituredelivery
   - entityref/housingcomplexunit
   - entityref/housingcomplexutilityaccount
+  - entityref/invoice
+  - entityref/invoiceitem
   - entityref/issue
   - entityref/issueitems
   - entityref/jobboardpost
@@ -199,6 +201,10 @@ includes:
   - entityref/tearsheet
   - entityref/tearsheetmember
   - entityref/tearsheetrecipient
+  - entityref/timecard
+  - entityref/timecardexpense
+  - entityref/timecardpayclass
+  - entityref/timecardtime
   - entityref/timeunit
   - entityref/userhousingcomplexunit
   - entityref/workerscompensation

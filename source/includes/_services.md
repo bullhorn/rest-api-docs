@@ -199,6 +199,20 @@ Parameter | Required | Description
 --------- |----------| -----------
 BhRestToken | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header._
 
+### samlInfo
+
+The optional `samlInfo` object in the example above adds or updates one SAML single sign-on setting. Each call sets one setting, so send one call for each `idpType`. Calls that include `samlInfo` require the Account Administration entitlement; without it the call returns a 403 and nothing is saved.
+
+Field | Description
+----- | -----------
+samlIdpID | The ID of the identity provider (IdP). Send either `samlIdpID` or `issuer`, not both.
+issuer | The IdP's issuer, instead of `samlIdpID`. The API finds the IdP with that issuer in your corporation.
+nameID | The user's SSO identifier, which must be an email address. Required when adding a setting.
+idpType | `1` or `2`. Required when adding a setting.
+samlUserID | To change an existing setting, the ID of that setting. It must belong to the user in the URL.
+
+The IdP must belong to your corporation. An IdP from another corporation returns the same 400 error as one that does not exist. An `issuer` that matches more than one IdP in your corporation returns a 400 asking you to send `samlIdpID`. Other fields in `samlInfo` are ignored.
+
 ## PUT /services/CorporateUser/{corporateUserID}/delegation
 
 With appropriate access, you can add delegates to users.
@@ -566,6 +580,63 @@ curl -X POST \
 Parameter | Required | Description
 ------ | -------- | -----
 BhRestToken | yes | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+## GET /services/user-types-in-use/{personType}
+
+Returns the distinct user types that are in use in your corporation for one type of person. A user type is in use when it is assigned to at least one non-deleted person of that type. For corporate users, only enabled users count.
+
+Use this call to find which user types you need to handle, such as when you map user types to another system.
+
+``` shell
+curl -X GET \
+      https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/user-types-in-use/ClientContact?BhRestToken={BhRestToken}
+
+# Example Response
+{
+    "data": [
+        {
+            "id": 34,
+            "name": "BHStaffing Client",
+            "description": "DO NOT TOUCH",
+            "enabled": true,
+            "isHidden": false,
+            "dateAdded": 985346454840
+        },
+        {
+            "id": 35,
+            "name": "BHStaffing Candidate",
+            "description": "DO NOT TOUCH",
+            "enabled": true,
+            "isHidden": false,
+            "dateAdded": 985346459323
+        }
+    ]
+}
+```
+
+### HTTP Request
+
+`{corpToken}/services/user-types-in-use/{personType}`
+
+Parameter | Required | Description
+--------- | -------- | -----------
+personType | yes | Path parameter. One of: "CorporateUser", "Candidate", or "ClientContact". Any other value returns a 400 Bad Request error.
+BhRestToken | yes | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### Response
+
+The `data` array holds one object per user type, sorted by `id`. It is empty when no person of that type has a user type. The call is not paged.
+
+Field | Type      | Description
+----- |-----------| -----------
+id | Integer   | ID of the user type.
+name | String    | Name of the user type.
+description | String    | Description of the user type. Can be null.
+enabled | Boolean   | Whether the user type is enabled. This is the user type's own flag, not the people's.
+isHidden | Boolean   | Whether the user type is hidden.
+dateAdded | Timestamp | When the user type was added.
+
+The call uses the corporation of your session. It does not read the corporation from any other value.
 
 ## POST /services/PayExportBatch/batchExportStatus
 

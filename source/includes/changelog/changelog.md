@@ -18,6 +18,23 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | FIXED ```|``` Code examples on single-column pages no longer overlap the heading and text above them |
 
+| ADDED ```|``` [ReportEditHistory and ReportEditHistoryFieldChange entities (GET /query/ReportEditHistory)](https://bullhorn.github.io/rest-api-docs/entityref.html#entity-edithistory) |
+
+| ADDED ```|``` [User Types in Use service](https://bullhorn.github.io/rest-api-docs/index.html#get-services-user-types-in-use-persontype) |
+
+| ADDED ```|``` [CorporateUser samlInfo issuer field](https://bullhorn.github.io/rest-api-docs/index.html#post-put-services-corporateuser) |
+
+| ADDED ```|``` [Invoice entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoice) |
+
+| ADDED ```|``` [InvoiceItem entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#invoiceitem) |
+
+| ADDED ```|``` [Timecard entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecard) |
+
+| ADDED ```|``` [TimecardExpense entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardexpense) |
+
+| ADDED ```|``` [TimecardPayClass entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardpayclass) |
+
+| ADDED ```|``` [TimecardTime entity reference page](https://bullhorn.github.io/rest-api-docs/entityref.html#timecardtime) |
 
 ## June 2026 Release (2026.6)
 
@@ -30,7 +47,6 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 | FIXED ```|``` [PayBillCycle dateLastModified field marked not null to match the entity contract](https://bullhorn.github.io/rest-api-docs/entityref.html#pay-and-bill-paybillcycle) |
 
 | FIXED ```|``` Corrected the swimlane placeholder in the curl examples for entity, file attachments, logout and options |
-
 
 ## May 2026 Release (2026.5)
 
@@ -55,7 +71,6 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 | UPDATED ```|``` [Resume parsedResumeFile workflow documentation](https://bullhorn.github.io/rest-api-docs/index.html#resume) |
 
 | FIXED ```|``` Corrected phantom entity names and broken association references in Pay and Bill entity reference pages |
-
 
 ## December 2025 Release (2025.12)
 
