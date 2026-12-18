@@ -40,6 +40,8 @@ Note that the response contains a _score field. This is the Lucene score. Also, 
 
 <aside class="notice">If parameter "fields" or "layout" is not present, the search returns the list of found entity ids in the returned "data".</aside>
 
+<aside class="notice">Unlike SOAP, REST cannot search or filter Candidates by SSN, through either <code>/search</code> or <code>/query</code>. To check for an existing candidate by SSN, use <a href="#post-services-candidate-dedupe">POST /services/candidate-dedupe</a>, which returns matching candidate ids only.</aside>
+
 ``` shell
 curl https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/search/Candidate?query=isDeleted:0
 

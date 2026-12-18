@@ -114,6 +114,16 @@ BhRestToken | no | Token that represents a session established by the login proc
 
 <aside class="warning">Returns an HTTP 404 error if none of the requested entities are found. If any of the requested entities are found, returns the found entities and does not throw an error.</aside>
 
+### Example: CorporateUser delegations
+
+``` shell
+curl https://rest.bullhornstaffing.com/rest-services/e999/entity/CorporateUser/1234/delegations?fields=id,firstName,lastName
+```
+
+Like other to-many associations such as `notes` or `primaryDepartment`, `CorporateUser.delegations` is available through this call. The example returns the users on whose behalf user 1234 can act, that is, the users who made user 1234 their delegate. It is the REST equivalent of the SOAP `getUserDelegations` operation. To find the reverse direction, the delegates of a given user, use the `MEMBER OF` predicate in a [query](#query-where-parameter).
+
+To add or remove delegates, use the [delegation services](#put-services-corporateuser-corporateuserid-delegation). Unlike SOAP `updateUserDelegations`, which replaces the full list of delegates in one call, the REST services add or remove one delegate per call.
+
 ## <span class="tag">PUT</span> /entity
 
 ``` shell
@@ -476,3 +486,124 @@ When requesting effective-dated entity fields via an associated object, use the 
 In the examples, Location is an effective-dated entity field requested from an associated Placement. The effectiveOn value is applied to the requested Location. 
 
 
+
+## Administrative entities
+
+These entities are available through the standard `/entity` and `/query` calls. They back operations that SOAP exposed as dedicated methods. Each one requires the `adminEntityAccess` OAuth feature on the API session. Calls without it are refused.
+
+Entity | SOAP operations it replaces | Verbs | Notes
+------ | --------------------------- | ----- | -----
+`FieldMapInstance` | `updateEntityFieldMap`, `updateJobOrderFieldMap` | GET, PUT (create), POST (update) | Field-map writes also require the Account Administration entitlement.
+`SectionFieldMapInstance` | `updateViewLayout`, `updateJobOrderViewLayout` | GET, PUT (create), POST (update), DELETE | Writes also require the Account Administration entitlement.
+`UserSetting` | `getUserSettings`, `updateUserSetting` | GET, PUT (create), POST (update) | Query by user with `where=person.userID={id}`.
+`PrivateLabelAttribute` | `updateSystemSetting` | GET, PUT (create), POST (update), DELETE | Writes also require the Account Administration entitlement.
+
+If your session or user lacks the Account Administration entitlement, writes to `FieldMapInstance`, `SectionFieldMapInstance` and `PrivateLabelAttribute` return a 403 and nothing is saved.
+
+### FieldMapInstance
+
+``` shell
+# Read
+curl "https://rest.bullhornstaffing.com/rest-services/e999/query/FieldMapInstance?where=entity='Candidate'&fields=id,entity,columnName,display"
+
+# Update
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"display" : "Preferred name"}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/entity/FieldMapInstance/123
+```
+
+Reads, creates and updates the field-map rows that control how entity fields are labeled and shown. Each row names an `entity` and a `columnName`, and `display` is the label. It replaces the SOAP `updateEntityFieldMap` and `updateJobOrderFieldMap` operations. It does not support DELETE. Use `/meta/{Entity}?fields=*` to see the available fields.
+
+Field maps are written one row at a time. There is no batch endpoint, and each `PUT` or `POST` call writes a single `FieldMapInstance`. To change several field maps, make one call per row. Calls are not grouped in a transaction, so if one fails, the rows already written stay changed.
+
+### SectionFieldMapInstance
+
+``` shell
+# Read
+curl "https://rest.bullhornstaffing.com/rest-services/e999/entity/SectionFieldMapInstance/456?fields=id,sortOrder,fieldMap,section"
+
+# Update
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"sortOrder" : 2}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/entity/SectionFieldMapInstance/456
+```
+
+Reads, creates, updates and deletes the rows that place fields into sections of a view layout. Each row links a `fieldMap` (a `FieldMapInstance`) to a `section` and gives its `sortOrder`. It replaces the SOAP `updateViewLayout` and `updateJobOrderViewLayout` operations.
+
+View layouts are written one row at a time. There is no batch endpoint, and SOAP `updateViewLayout` replaces a whole section in one call. To replace a section in REST, `DELETE` each of its existing rows, then `PUT` each new row. Every call is separate and none are grouped in a transaction, so if a call fails partway through, the section is left with only the changes made so far. To look up a section's id, read the `Section` entity.
+
+### UserSetting
+
+``` shell
+curl "https://rest.bullhornstaffing.com/rest-services/e999/query/UserSetting?where=person.userID=1234&fields=id,setting"
+
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"setting" : "<new value>"}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/entity/UserSetting/789
+```
+
+Reads, creates and updates per-user settings. Each row belongs to a `person` and holds its value in `setting`. It replaces the SOAP `getUserSettings` and `updateUserSetting` operations. To read all settings for one user, query with `person.userID`. It does not support DELETE.
+
+### PrivateLabelAttribute
+
+``` shell
+curl "https://rest.bullhornstaffing.com/rest-services/e999/entity/PrivateLabelAttribute/321?fields=id,name,value"
+
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"value" : "30"}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/entity/PrivateLabelAttribute/321
+```
+
+Reads, creates, updates and deletes system settings stored as private label attributes. It replaces the SOAP `updateSystemSetting` operation. To read settings, SOAP `getSystemSettings` takes one call. In REST it takes two: [GET /settings](#settings) for the standard settings, and `/entity/PrivateLabelAttribute` for the private label attributes.
+
+## Layouts, email and other routes
+
+
+### GET /layout/{entity}
+
+``` shell
+curl https://rest.bullhornstaffing.com/rest-services/e999/layout/Candidate
+```
+
+Returns view layouts for an entity. Each item in the response has the layout `name`, its `configuredFields` and its `availableFields`. The layout names are the values you can pass as the `layout` parameter of the entity, query and search calls.
+
+Parameter | Required | Description
+------ | -------- | -----
+name | no | Comma-separated layout names. Default is every layout configured for the entity.
+privateLabelId | no | Integer. Private label whose configured fields to return.
+
+### GET /email/{id}
+
+``` shell
+curl "https://rest.bullhornstaffing.com/rest-services/e999/email/12345?fields=body,attachments"
+```
+
+Returns parts of a stored email.
+
+Parameter | Required | Description
+------ | -------- | -----
+fields | yes | Comma-separated, any of `body` and `attachments`. Any other value returns a 400. `attachments` returns attachment details without the file data.
+
+### GET /emailAttachment/{emailId}/{attachmentId}
+
+``` shell
+curl https://rest.bullhornstaffing.com/rest-services/e999/emailAttachment/12345/678
+```
+
+Returns an attachment of an email. Add `/raw` to the end of the path to return the file itself instead of a JSON wrapper.
+
+## Differences from SOAP
+
+Some REST routes behave differently from the SOAP operations they replace. If you are migrating from SOAP, do not assume full parity.
+
+### Save is split into PUT and POST
+
+SOAP uses a single save call for both new and existing records. In REST, `PUT /entity/{entityType}` inserts a new record and `POST /entity/{entityType}/{id}` updates an existing one. See [PUT /entity](#put-entity) and [POST /entity](#post-entity).
+
+### PII fields require PII access
+
+On `Candidate`, `ClientContact` and `Lead`, fields tagged as personally identifiable information (PII), such as name, email, phone and address, require the `allowPiiAccess` OAuth feature. This applies to `/entity/{entityType}` and `/query/{entityType}` requests. SOAP has no such restriction. If you migrate a SOAP integration that reads these fields, make sure your REST session is granted PII access.

@@ -45,9 +45,51 @@ entity | yes | One of: "Candidate", "ClientContact", or "Lead".
 ids | yes | List of IDs of the given type of entity, a maximum of 500 per call.
 BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
 
+## POST /services/candidate-dedupe
+
+Finds existing candidates by Social Security number (SSN), so you can check for a duplicate before you create a candidate. It returns the ids of matching candidates and nothing else. To read a matching candidate, call [GET /entity/Candidate/{id}](#get-entity) with the returned id.
+
+Candidates cannot be filtered by SSN through [/query](#get-query) or [/search](#search). This service is the way to look one up. It requires the `allowPiiAccess` OAuth feature. Without it, the call returns 403.
+
+The SSN can be sent with or without dashes. A nine-digit value matches candidates stored in either form. Deleted candidates are not matched.
+
+``` shell
+curl -X POST \
+     -H "Content-Type: application/json" \
+     -d '{"ssn" : "123-45-6789"}' \
+     https://rest.bullhornstaffing.com/rest-services/e999/services/candidate-dedupe
+
+# Example Response
+{
+    "found": true,
+    "candidateIds": [
+        123,
+        456
+    ]
+}
+```
+
+### HTTP Request
+
+`{corpToken}/services/candidate-dedupe`
+
+Parameter | Required | Description
+--------- | -------- | -----------
+ssn | yes | Body parameter. The SSN to look up, as a string.
+BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### Response
+
+Field | Description
+----- | -----------
+found | `true` if at least one candidate matches, otherwise `false`.
+candidateIds | Ids of the matching candidates. Empty when `found` is `false`.
+
 ## POST / PUT /services/CorporateUser
 
 With appropriate access, you can add or update users. Adding users may incur additional user fees. For questions about your account and billing, please contact Bullhorn Support or your Account Manager.
+
+This service also manages a user's email aliases and SSO identity providers. Updating either requires the Account Administration entitlement.
 
 ``` shell
 curl -X PUT \
@@ -217,6 +259,8 @@ The IdP must belong to your corporation. An IdP from another corporation returns
 
 With appropriate access, you can add delegates to users.
 
+Unlike SOAP `updateUserDelegations`, which replaces a user's full list of delegates in one call, this service adds one delegate per call.
+
 ``` shell
 curl -X PUT \
       https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/CorporateUser/{corporateUserID}/delegation
@@ -238,7 +282,7 @@ curl -X PUT \
 
 Parameter | Required | Description
 --------- |----------| -----------
-
+delegate | yes | Body parameter. Id of the CorporateUser to add as a delegate.
 BhRestToken | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
 
 ## DELETE /services/CorporateUser/{corporateUserID}/delegation/{delegateID}

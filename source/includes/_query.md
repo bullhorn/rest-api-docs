@@ -40,6 +40,8 @@ BhRestToken | no | Token that represents a session established by the login proc
 
 <aside class="warning">Returns an HTTP 404 if the requested entity cannot be found, if fields are specified that do not exist on the specified entity, or if values for any mandatory fields with no default value are not included.</aside>
 
+<aside class="warning">/query/Candidate and /query/Note always return HTTP 400 with the message "Query operation not supported for Candidate, please use /search call instead." Use <a href="#search">/search</a> for these entities.</aside>
+
 ## <span class="tag">POST</span> /query
 ``` shell
 curl -X POST \
@@ -110,6 +112,12 @@ property NOT IN (value, value)
 ### [NOT] MEMBER OF (only for to-many properties)
 id-value MEMBER OF categories
 id-value NOT MEMBER OF categories
+
+Example: find the delegates of user 1234, the users who can act on behalf of user 1234 (the reverse of `GET /entity/CorporateUser/{id}/delegations`). This is the REST equivalent of the SOAP `getUserDelegates` operation.
+
+``` shell
+curl "https://rest.bullhornstaffing.com/rest-services/e999/query/CorporateUser?where=1234 MEMBER OF delegations&fields=id,firstName,lastName"
+```
 
 ### Logical Expressions: NOT, AND, OR
 predicate AND predicate

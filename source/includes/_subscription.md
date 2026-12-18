@@ -73,6 +73,47 @@ Parameter | Required | Description
 ------ | -------- | -----
 BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header. 
 
+## <span class="tag">GET</span> /event/subscription/{subscriptionId}/count
+
+``` shell
+curl https://rest.bullhornstaffing.com/rest-services/e999/event/subscription/Abcde/count
+
+# Example Response
+{
+    "count": 42,
+    "capped": false
+}
+```
+
+Returns the number of events waiting in a subscription. It is the REST equivalent of the SOAP `eventsCount` operation. The call does not return or remove any events. You can use it to decide whether to fetch events, or to monitor how far behind a consumer is.
+
+The count can be approximate. When a subscription holds a very large number of events, the count stops at a limit and `capped` is `true`. In that case `count` is a lower bound: the subscription has at least that many events.
+
+### HTTP Request
+
+`{corpToken}/event/subscription/{subscriptionId}/count`
+
+Parameter | Required | Description
+------ | -------- | -----
+BhRestToken | no | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
+
+### HTTP Response
+
+Field | Description
+----- | -----------
+count | The number of events in the subscription. A lower bound when `capped` is `true`.
+capped | `true` if the count reached its limit and the subscription holds more events than `count`. `false` if `count` is the full number of events.
+
+### Errors
+
+Status | Description
+------ | -----------
+400 | The request used a method other than GET.
+404 | The subscription does not exist, or is not available to your corporation.
+503 | The count is temporarily unavailable, or could not be prepared for this subscription. Try again later.
+504 | Counting the events took too long. Try again later.
+500 | An unexpected error occurred while counting events.
+
 ## <span class="tag">PUT</span> /event/subscription
 
 ``` shell
