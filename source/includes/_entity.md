@@ -607,11 +607,3 @@ SOAP uses a single save call for both new and existing records. In REST, `PUT /e
 ### PII fields require PII access
 
 On `Candidate`, `ClientContact` and `Lead`, fields tagged as personally identifiable information (PII), such as name, email, phone and address, require the `allowPiiAccess` OAuth feature. This applies to `/entity/{entityType}` and `/query/{entityType}` requests. SOAP has no such restriction. If you migrate a SOAP integration that reads these fields, make sure your REST session is granted PII access.
-
-### Candidate and Note do not support /query
-
-`GET` and `POST` `/query/Candidate` and `/query/Note` always return HTTP 400 for every caller, with the message `Query operation not supported for Candidate, please use /search call instead.` (`Note` replaces `Candidate` in the message for Note). Use [/search](#search) for these entities. Candidates cannot be searched or filtered by SSN through these calls. To check for an existing candidate by SSN, use [POST /services/candidate-dedupe](#post-services-candidate-dedupe), which returns matching candidate ids only.
-
-### Delegations
-
-SOAP `updateUserDelegations` replaces the full list of a user's delegates in one call. The REST [delegation services](#put-services-corporateuser-corporateuserid-delegation) add or remove one delegate per call.

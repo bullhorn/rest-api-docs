@@ -259,6 +259,8 @@ The IdP must belong to your corporation. An IdP from another corporation returns
 
 With appropriate access, you can add delegates to users.
 
+Unlike SOAP `updateUserDelegations`, which replaces a user's full list of delegates in one call, this service adds one delegate per call.
+
 ``` shell
 curl -X PUT \
       https://rest{swimlane#}.bullhornstaffing.com/rest-services/e999/services/CorporateUser/{corporateUserID}/delegation
@@ -280,7 +282,7 @@ curl -X PUT \
 
 Parameter | Required | Description
 --------- |----------| -----------
-
+delegate | yes | Body parameter. Id of the CorporateUser to add as a delegate.
 BhRestToken | yes      | Token that represents a session established by the login process. Must be sent with all subsequent requests to the API. The session key can be provided in the BhRestToken query string, a cookie, or an HTTP header.
 
 ## DELETE /services/CorporateUser/{corporateUserID}/delegation/{delegateID}

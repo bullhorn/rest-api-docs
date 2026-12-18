@@ -60,7 +60,9 @@ This is where you can find a list of changes to the Bullhorn REST API. This chan
 
 | ADDED ```|``` [Candidate dedupe service](https://bullhorn.github.io/rest-api-docs/index.html#post-services-candidate-dedupe) |
 
-| ADDED ```|``` [Differences from SOAP](https://bullhorn.github.io/rest-api-docs/index.html#differences-from-soap) |
+| ADDED ```|``` [SSN search limit for search](https://bullhorn.github.io/rest-api-docs/index.html#get-search) |
+
+| ADDED ```|``` [Differences from SOAP - PII access and PUT/POST](https://bullhorn.github.io/rest-api-docs/index.html#differences-from-soap) |
 
 ## June 2026 Release (2026.6)
 
